@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List - 任务管理</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>📝 Todo List</h1>
+            <button id="theme-toggle" class="theme-btn" aria-label="切换主题">
+                <span class="icon-sun">☀️</span>
+                <span class="icon-moon">🌙</span>
+            </button>
+        </header>
+
+        <main class="main-content">
+            <!-- 添加任务 -->
+            <div class="add-todo">
+                <input 
+                    type="text" 
+                    id="todo-input" 
+                    placeholder="添加新任务..." 
+                    autocomplete="off"
+                >
+                <button id="add-btn" class="btn-primary">
+                    <span>添加</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- 过滤器 -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">
+                    全部 <span class="count" id="count-all">0</span>
+                </button>
+                <button class="filter-btn" data-filter="active">
+                    进行中 <span class="count" id="count-active">0</span>
+                </button>
+                <button class="filter-btn" data-filter="completed">
+                    已完成 <span class="count" id="count-completed">0</span>
+                </button>
+            </div>
+
+            <!-- 任务列表 -->
+            <ul class="todo-list" id="todo-list">
+                <!-- 任务项会通过 JS 动态添加 -->
+            </ul>
+
+            <!-- 空状态 -->
+            <div class="empty-state" id="empty-state">
+                <div class="empty-icon">📋</div>
+                <p>暂无任务</p>
+                <span>添加你的第一个任务开始吧！</span>
+            </div>
+
+            <!-- 底部操作 -->
+            <div class="footer-actions" id="footer-actions">
+                <span id="items-left">0 项待完成</span>
+                <button id="clear-completed" class="btn-text">清除已完成</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
